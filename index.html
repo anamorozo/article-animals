@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Article Quest | A, An, or — ? | Score & Fun Sounds</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      user-select: none;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(145deg, #f9f3e6 0%, #ffe6c9 100%);
+      font-family: 'Poppins', 'Comic Neue', 'Comic Sans MS', 'Chalkboard SE', cursive, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .game-container {
+      max-width: 800px;
+      width: 100%;
+      background: rgba(255, 248, 235, 0.9);
+      border-radius: 72px;
+      box-shadow: 0 25px 45px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(255, 255, 200, 0.6) inset;
+      backdrop-filter: blur(2px);
+      padding: 20px 24px 35px;
+      transition: all 0.2s ease;
+    }
+
+    /* header with mascot + score + counter */
+    .game-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: #fff2e0;
+      padding: 8px 20px;
+      border-radius: 100px;
+      margin-bottom: 30px;
+      box-shadow: 0 8px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .mascot {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #fdd998;
+      padding: 5px 20px 5px 15px;
+      border-radius: 50px;
+    }
+
+    .mascot span {
+      font-size: 2rem;
+    }
+
+    .mascot p {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #aa6f20;
+      background: white;
+      padding: 4px 12px;
+      border-radius: 40px;
+    }
+
+    .score-area {
+      background: #ffd966;
+      padding: 6px 18px;
+      border-radius: 50px;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      box-shadow: inset 0 -1px 0 #e0a800, 0 4px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .score-label {
+      font-size: 1rem;
+      font-weight: bold;
+      color: #6b3f00;
+    }
+
+    .score-value {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #2c5719;
+      line-height: 1;
+    }
+
+    .card-counter {
+      background: #b7d968;
+      padding: 6px 20px;
+      border-radius: 50px;
+      font-weight: bold;
+      font-size: 1.2rem;
+      color: #2d4212;
+      box-shadow: inset 0 -2px 0 #8fb33b;
+    }
+
+    /* flashcard style */
+    .flashcard {
+      background: #ffffffea;
+      border-radius: 68px;
+      padding: 35px 20px 40px;
+      margin-bottom: 30px;
+      text-align: center;
+      box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.2), inset 0 1px 4px rgba(255, 255, 255, 0.9);
+      transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      border: 2px solid #ffddb0;
+    }
+
+    .sentence {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #4a2e1f;
+      background: #fff6ea;
+      padding: 20px 12px;
+      border-radius: 60px;
+      margin-bottom: 35px;
+      letter-spacing: -0.3px;
+      word-break: break-word;
+      box-shadow: inset 0 1px 6px #ffe1b3, 0 5px 10px rgba(0, 0, 0, 0.02);
+    }
+
+    .blank-highlight {
+      display: inline-block;
+      min-width: 80px;
+      background: #ffecb3;
+      border-bottom: 5px dotted #ffaa44;
+      margin: 0 6px;
+      padding: 0 12px;
+      border-radius: 30px;
+      font-size: 2rem;
+      color: #c26e00;
+    }
+
+    /* answer buttons */
+    .options {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      flex-wrap: wrap;
+      margin: 20px 0 15px;
+    }
+
+    .article-btn {
+      font-family: inherit;
+      font-size: 2rem;
+      font-weight: bold;
+      padding: 14px 32px;
+      border: none;
+      border-radius: 80px;
+      background: #f2e0c0;
+      color: #4a2a12;
+      cursor: pointer;
+      transition: 0.1s linear;
+      box-shadow: 0 6px 0 #be9f78;
+      transform: translateY(-2px);
+      min-width: 110px;
+    }
+
+    .article-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #be9f78;
+    }
+
+    .btn-correct {
+      background: #7bcb5e !important;
+      box-shadow: 0 3px 0 #3c8c23 !important;
+      color: white !important;
+      transform: translateY(2px);
+    }
+
+    .btn-wrong {
+      background: #e4685e !important;
+      box-shadow: 0 3px 0 #a13e35 !important;
+      color: white !important;
+      transform: translateY(2px);
+    }
+
+    /* navigation */
+    .nav-buttons {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      margin-top: 15px;
+    }
+
+    .nav-btn {
+      background: #ffcf9a;
+      border: none;
+      font-size: 1.3rem;
+      font-weight: bold;
+      padding: 12px 25px;
+      border-radius: 50px;
+      font-family: inherit;
+      color: #5a3a22;
+      cursor: pointer;
+      flex: 1;
+      transition: all 0.1s ease;
+      box-shadow: 0 4px 0 #aa7a48;
+    }
+
+    .nav-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #aa7a48;
+    }
+
+    .disabled-nav {
+      opacity: 0.5;
+      pointer-events: none;
+      transform: none;
+    }
+
+    /* progress & reset */
+    .progress-area {
+      margin-top: 25px;
+      text-align: center;
+    }
+
+    .progress-bar-bg {
+      background: #eeddbb;
+      border-radius: 40px;
+      height: 12px;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      background: #f3b33d;
+      width: 0%;
+      height: 100%;
+      border-radius: 40px;
+      transition: width 0.3s ease;
+    }
+
+    .status-msg {
+      margin-top: 12px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #b47c46;
+    }
+
+    .reset-score {
+      background: #f1cfb0;
+      border: none;
+      font-size: 0.8rem;
+      padding: 6px 14px;
+      border-radius: 50px;
+      margin-top: 12px;
+      font-family: inherit;
+      font-weight: bold;
+      color: #8b5a2e;
+      cursor: pointer;
+      transition: 0.1s;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .reset-score:active {
+      transform: scale(0.96);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.75rem;
+      margin-top: 20px;
+      color: #cfaa7a;
+    }
+
+    @media (max-width: 560px) {
+      .game-container {
+        padding: 15px;
+      }
+      .sentence {
+        font-size: 1.5rem;
+      }
+      .article-btn {
+        font-size: 1.4rem;
+        padding: 10px 18px;
+        min-width: 80px;
+      }
+      .score-value {
+        font-size: 1.4rem;
+      }
+      .blank-highlight {
+        font-size: 1.5rem;
+        min-width: 55px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="game-container">
+  <div class="game-header">
+    <div class="mascot">
+      <span>🦊📚</span>
+      <p>Article Explorer</p>
+    </div>
+    <div style="display: flex; gap: 12px; align-items: center;">
+      <div class="score-area">
+        <span class="score-label">⭐ SCORE</span>
+        <span class="score-value" id="scoreValue">0</span>
+      </div>
+      <div class="card-counter" id="cardCounter">Card 1 / 10</div>
+    </div>
+  </div>
+
+  <div class="flashcard" id="flashcard">
+    <div class="sentence" id="sentenceText"></div>
+    <div class="options" id="optionsContainer">
+      <button class="article-btn" data-answer="a">a</button>
+      <button class="article-btn" data-answer="an">an</button>
+      <button class="article-btn" data-answer="-">– (no article)</button>
+    </div>
+    <div class="nav-buttons">
+      <button class="nav-btn" id="prevBtn">◀ Previous</button>
+      <button class="nav-btn" id="nextBtn">Next ▶</button>
+    </div>
+  </div>
+
+  <div class="progress-area">
+    <div class="progress-bar-bg">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="status-msg" id="statusMsg">⭐ Tap on the correct article! Earn points! ⭐</div>
+    <button class="reset-score" id="resetScoreBtn">⟳ Reset Score</button>
+  </div>
+  <footer>🐾 Listen to sounds — each correct answer gives you a point! 🐾</footer>
+</div>
+
+<script>
+  // ---------- EXERCISE DATA ----------
+  const sentences = [
+    { text: "I have got _____ cat.", correct: "a" },
+    { text: "She sees _____ elephant.", correct: "an" },
+    { text: "_____ dogs run fast.", correct: "-" },
+    { text: "He has got _____ orange fish.", correct: "an" },
+    { text: "I like _____ rabbits.", correct: "-" },
+    { text: "It is _____ big bird.", correct: "a" },
+    { text: "_____ elephants are big.", correct: "-" },
+    { text: "Here is _____ apple for the horse.", correct: "an" },
+    { text: "I see _____ owl.", correct: "an" },
+    { text: "_____ lions are yellow.", correct: "-" }
+  ];
+
+  // SCORING SYSTEM: track which cards have earned a point (to avoid double points on same card)
+  let score = 0;
+  let earnedPointsOnCard = new Array(sentences.length).fill(false);  // true if already scored for that card index
+  let currentIndex = 0;
+  let lockInterface = false;
+  let timeoutId = null;
+
+  // Helper: update score UI
+  function updateScoreUI() {
+    document.getElementById('scoreValue').innerText = score;
+  }
+
+  // Render sentence with blank placeholder
+  function renderSentenceWithBlank(sentenceText) {
+    return sentenceText.replace(/_____/g, '<span class="blank-highlight">______</span>');
+  }
+
+  // Play pleasant / unpleasant sounds (Web Audio)
+  function playSound(type) {
+    try {
+      const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const oscillator = audioCtx.createOscillator();
+      const gainNode = audioCtx.createGain();
+      oscillator.connect(gainNode);
+      gainNode.connect(audioCtx.destination);
+      
+      if (type === 'correct') {
+        oscillator.frequency.value = 880;
+        gainNode.gain.value = 0.3;
+        oscillator.type = 'sine';
+        oscillator.start();
+        gainNode.gain.exponentialRampToValueAtTime(0.00001, audioCtx.currentTime + 0.6);
+        oscillator.stop(audioCtx.currentTime + 0.5);
+        setTimeout(() => {
+          const osc2 = audioCtx.createOscillator();
+          const gain2 = audioCtx.createGain();
+          osc2.connect(gain2);
+          gain2.connect(audioCtx.destination);
+          osc2.frequency.value = 1046.5;
+          gain2.gain.value = 0.2;
+          osc2.type = 'sine';
+          osc2.start();
+          gain2.gain.exponentialRampToValueAtTime(0.00001, audioCtx.currentTime + 0.3);
+          osc2.stop(audioCtx.currentTime + 0.25);
+        }, 100);
+      } else {
+        oscillator.frequency.value = 180;
+        gainNode.gain.value = 0.25;
+        oscillator.type = 'sawtooth';
+        oscillator.start();
+        gainNode.gain.exponentialRampToValueAtTime(0.00001, audioCtx.currentTime + 0.45);
+        oscillator.stop(audioCtx.currentTime + 0.4);
+        setTimeout(() => {
+          const oscBuzz = audioCtx.createOscillator();
+          const gainBuzz = audioCtx.createGain();
+          oscBuzz.connect(gainBuzz);
+          gainBuzz.connect(audioCtx.destination);
+          oscBuzz.frequency.value = 140;
+          gainBuzz.gain.value = 0.18;
+          oscBuzz.type = 'triangle';
+          oscBuzz.start();
+          gainBuzz.gain.exponentialRampToValueAtTime(0.00001, audioCtx.currentTime + 0.3);
+          oscBuzz.stop(audioCtx.currentTime + 0.25);
+        }, 80);
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    } catch(e) {
+      console.warn("Web Audio not fully supported");
+    }
+  }
+
+  // Reset button styles to default
+  function resetButtonStyles() {
+    const btns = document.querySelectorAll('.article-btn');
+    btns.forEach(btn => {
+      btn.classList.remove('btn-correct', 'btn-wrong');
+    });
+  }
+
+  // Load current card (reset styles, update sentence, progress, etc.)
+  function loadCard() {
+    if (timeoutId) clearTimeout(timeoutId);
+    lockInterface = false;
+    resetButtonStyles();
+
+    const cardData = sentences[currentIndex];
+    const displayHtml = renderSentenceWithBlank(cardData.text);
+    document.getElementById('sentenceText').innerHTML = displayHtml;
+    
+    // Update counter and progress bar
+    document.getElementById('cardCounter').innerText = `Card ${currentIndex+1} / ${sentences.length}`;
+    const progressPercent = ((currentIndex+1) / sentences.length) * 100;
+    document.getElementById('progressFill').style.width = `${progressPercent}%`;
+    
+    // Enable/disable navigation buttons
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    if (currentIndex === 0) {
+      prevBtn.classList.add('disabled-nav');
+    } else {
+      prevBtn.classList.remove('disabled-nav');
+    }
+    if (currentIndex === sentences.length-1) {
+      nextBtn.classList.add('disabled-nav');
+    } else {
+      nextBtn.classList.remove('disabled-nav');
+    }
+    
+    // Update status message with friendly prompt (show if already earned point on this card)
+    if (earnedPointsOnCard[currentIndex]) {
+      document.getElementById('statusMsg').innerHTML = '✅ You already got a point for this card! ✅';
+      document.getElementById('statusMsg').style.color = '#4c9f2e';
+    } else {
+      document.getElementById('statusMsg').innerHTML = '✨ Choose the correct article! ✨';
+      document.getElementById('statusMsg').style.color = '#b47c46';
+    }
+  }
+  
+  // Award point only if not already earned for current card
+  function awardPointIfNeeded() {
+    if (!earnedPointsOnCard[currentIndex]) {
+      earnedPointsOnCard[currentIndex] = true;
+      score++;
+      updateScoreUI();
+      // additional spark: show floating effect? but status message will show joy
+      return true;
+    }
+    return false;
+  }
+  
+  // Handle answer click: checks correctness, awards point only once, plays sounds, shows visual feedback
+  function onAnswer(selectedValue) {
+    if (lockInterface) return;
+    
+    const currentCorrect = sentences[currentIndex].correct;
+    const isCorrect = (selectedValue === currentCorrect);
+    
+    // find clicked button
+    let clickedBtn = null;
+    const btns = document.querySelectorAll('.article-btn');
+    for (let btn of btns) {
+      if (btn.getAttribute('data-answer') === selectedValue) {
+        clickedBtn = btn;
+        break;
+      }
+    }
+    if (!clickedBtn) return;
+    
+    lockInterface = true;
+    let pointAwarded = false;
+    
+    if (isCorrect) {
+      playSound('correct');
+      clickedBtn.classList.add('btn-correct');
+      // Award point (only once per card)
+      const wasNewPoint = awardPointIfNeeded();
+      pointAwarded = wasNewPoint;
+      if (wasNewPoint) {
+        document.getElementById('statusMsg').innerHTML = '🎉 CORRECT! +1 POINT! 🎉';
+        document.getElementById('statusMsg').style.color = '#2f7d2a';
+      } else {
+        document.getElementById('statusMsg').innerHTML = '🔁 Correct again! (but you already got the point) 🔁';
+        document.getElementById('statusMsg').style.color = '#d9902b';
+      }
+    } else {
+      playSound('wrong');
+      clickedBtn.classList.add('btn-wrong');
+      // show correct answer by highlighting the right button (learning)
+      for (let btn of btns) {
+        if (btn.getAttribute('data-answer') === currentCorrect) {
+          btn.classList.add('btn-correct');
+        }
+      }
+      // no point for wrong
+      document.getElementById('statusMsg').innerHTML = `🙈 OOPS! Correct answer is "${currentCorrect === '-' ? '– (no article)' : currentCorrect}". 🙈`;
+      document.getElementById('statusMsg').style.color = '#c5453a';
+    }
+    
+    // Auto move to next card after 1 second, unless it's the last card? still move after wrong/correct
+    timeoutId = setTimeout(() => {
+      if (currentIndex + 1 < sentences.length) {
+        currentIndex++;
+        loadCard();
+      } else {
+        // at the end of deck: show celebration message and unlock interface, but don't auto-loop
+        lockInterface = false;
+        const finalMsg = document.getElementById('statusMsg');
+        const totalPossible = sentences.length;
+        finalMsg.innerHTML = `🏆 FINISHED! Your final score: ${score} / ${totalPossible} 🏆 Click "Reset Score" to replay & improve! 🏆`;
+        finalMsg.style.color = '#e68a2e';
+        // additionally, disable further answer attempts? we set lock false but the final card is still present, but to avoid confusion we won't lock answers but user can still click -> better show that game completed, but we can allow resetting score. Keep it functional: they can press prev/next or reset.
+        // prevent further autoforward, but we already at last card. Buttons remain functional.
+        timeoutId = null;
+      }
+      timeoutId = null;
+    }, 1000);
+  }
+  
+  // Navigation: Previous card (preserve earned points, no score penalty)
+  function prevCard() {
+    if (lockInterface) return;
+    if (timeoutId) clearTimeout(timeoutId);
+    if (currentIndex > 0) {
+      currentIndex--;
+      loadCard();
+      lockInterface = false;  // ensure unlocked
+    }
+  }
+  
+  function nextCard() {
+    if (lockInterface) return;
+    if (timeoutId) clearTimeout(timeoutId);
+    if (currentIndex + 1 < sentences.length) {
+      currentIndex++;
+      loadCard();
+      lockInterface = false;
+    } else if (currentIndex + 1 === sentences.length) {
+      // Already last card, just show playful reminder
+      const statusDiv = document.getElementById('statusMsg');
+      statusDiv.innerHTML = '🌟 You reached the end! Press "Reset Score" to start over and collect points again. 🌟';
+      statusDiv.style.color = '#e5932e';
+    }
+  }
+  
+  // Reset Score & also reset earned points flags, but keep current index? better also allow resetting progress if needed.
+  // For better UX: reset score AND reset all earned flags, optionally also reset card index to 0? 
+  // But typical teacher tool: reset score while keeping current position, or reset fully? Provide "Reset Score & Start Over" option.
+  // I'll add a double-action: resetting score also resets point flags and returns to first card to start fresh.
+  function fullResetGame() {
+    if (lockInterface) return;
+    if (timeoutId) clearTimeout(timeoutId);
+    // reset score, reset earned flags array, go to index 0
+    score = 0;
+    earnedPointsOnCard.fill(false);
+    updateScoreUI();
+    currentIndex = 0;
+    loadCard();
+    lockInterface = false;
+    document.getElementById('statusMsg').innerHTML = '🔄 Score reset! Let’s earn new points! 🔄';
+    document.getElementById('statusMsg').style.color = '#b47c46';
+    // also ensure any highlighted wrong/correct buttons cleared
+    resetButtonStyles();
+  }
+  
+  // Bind all event listeners
+  function bindEvents() {
+    const optionButtons = document.querySelectorAll('.article-btn');
+    optionButtons.forEach(btn => {
+      btn.removeEventListener('click', answerHandler);
+      btn.addEventListener('click', answerHandler);
+    });
+    document.getElementById('prevBtn').removeEventListener('click', prevCard);
+    document.getElementById('nextBtn').removeEventListener('click', nextCard);
+    document.getElementById('prevBtn').addEventListener('click', prevCard);
+    document.getElementById('nextBtn').addEventListener('click', nextCard);
+    
+    const resetBtn = document.getElementById('resetScoreBtn');
+    resetBtn.removeEventListener('click', fullResetGame);
+    resetBtn.addEventListener('click', fullResetGame);
+  }
+  
+  function answerHandler(e) {
+    const selectedVal = e.currentTarget.getAttribute('data-answer');
+    onAnswer(selectedVal);
+  }
+  
+  // Audio context resume on first user interaction (any tap)
+  function enableAudioOnFirstInteraction() {
+    const resumeAudio = () => {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        if (ctx.state === 'suspended') ctx.resume();
+      } catch(e) {}
+      document.body.removeEventListener('click', resumeAudio);
+      document.body.removeEventListener('touchstart', resumeAudio);
+    };
+    document.body.addEventListener('click', resumeAudio);
+    document.body.addEventListener('touchstart', resumeAudio);
+  }
+  
+  // Initialize everything
+  function init() {
+    score = 0;
+    earnedPointsOnCard.fill(false);
+    updateScoreUI();
+    currentIndex = 0;
+    loadCard();
+    bindEvents();
+    enableAudioOnFirstInteraction();
+  }
+  
+  init();
+</script>
+</body>
+</html>
